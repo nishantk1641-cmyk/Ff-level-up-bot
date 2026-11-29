@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>FF LEVEL UP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">FF</span><span>FF <b>LEVEL UP</b><small>PLAYER DASHBOARD</small></span></a>
+    <div class="top-actions"><span id="connection" class="connection"><i></i> Not connected</span><button id="logoutBtn" class="ghost hidden">Log out</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow">PLAYER PROGRESS • CONTROL CENTER</div>
+        <h1>Track your<br><span>next level.</span></h1>
+        <p>Keep your player profile, XP notes and play-session history in one clean dashboard.</p>
+        <div class="hero-stats"><div><b>01</b><small>PLAYER PROFILE</small></div><div><b>02</b><small>SESSION LOG</small></div><div><b>03</b><small>XP TRACKING</small></div></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Create account</button></div>
+        <h2 id="authTitle">Welcome back</h2><p class="muted" id="authSubtitle">Sign in to open your dashboard.</p>
+        <form id="authForm">
+          <label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label>Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+          <button class="primary full" id="authSubmit">Login <span>→</span></button>
+        </form>
+        <p class="notice" id="authMessage" role="status"></p>
+        <p class="tiny">Your FF LEVEL UP account is separate from your Free Fire account. Never enter your game password here.</p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">YOUR CONTROL CENTER</div><h1>Player <span>Dashboard</span></h1><p class="muted">Welcome, <b id="userEmail">player</b></p></div><div class="live-pill"><i></i> TRACKER READY</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">◈</span><small>PLAYER LEVEL</small><strong id="levelValue">—</strong><em>Current profile level</em></article>
+        <article class="stat-card"><span class="stat-icon">✦</span><small>TOTAL XP</small><strong id="xpValue">—</strong><em>XP recorded in profile</em></article>
+        <article class="stat-card"><span class="stat-icon">◷</span><small>SESSIONS LOGGED</small><strong id="sessionCount">0</strong><em>Saved play sessions</em></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">PLAYER DETAILS</div><h2>Profile</h2></div><span class="panel-symbol">◉</span></div>
+          <form id="profileForm" class="form-grid">
+            <div class="field wide"><label>Free Fire UID</label><input id="uid" inputmode="numeric" placeholder="Enter player UID"></div>
+            <div class="field"><label>Current level</label><input id="level" type="number" min="1" max="999" placeholder="e.g. 35"></div>
+            <div class="field"><label>Total XP</label><input id="xp" type="number" min="0" placeholder="e.g. 12500"></div>
+            <button class="primary wide" type="submit">Save profile <span>→</span></button>
+          </form>
+          <p class="notice" id="profileMessage" role="status"></p>
+        </section>
+
+        <section class="panel session-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SESSION CONTROL</div><h2>Play session</h2></div><span class="panel-symbol">◷</span></div>
+          <p class="muted">Log when you start and finish playing. This tracker does not launch or control Free Fire.</p>
+          <div class="session-status"><span class="status-dot" id="statusDot"></span><div><b id="sessionStatus">No active session</b><small id="sessionSince">Start a session to record it.</small></div></div>
+          <div class="button-row"><button class="primary" id="startBtn">START SESSION</button><button class="danger" id="stopBtn" disabled>STOP SESSION</button></div>
+          <p class="notice" id="sessionMessage" role="status"></p>
+        </section>
+      </div>
+
+      <section class="panel history-panel">
+        <div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Session history</h2></div><button class="ghost" id="refreshBtn">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>SESSION</th><th>STARTED</th><th>ENDED</th><th>STATUS</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">No sessions recorded yet.</td></tr></tbody></table></div>
+      </section>
+      <p class="footer-note">FF LEVEL UP • Progress tracking only • Not affiliated with Garena or Free Fire</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
